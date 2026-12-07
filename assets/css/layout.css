@@ -151,12 +151,17 @@ body { line-height: 1.55; }
 .coverage-card p { color: var(--muted); max-width: 51ch; }
 .coverage-list { display: flex; flex-wrap: wrap; gap: .45rem; }
 .coverage-list li {
-  padding: .36rem .7rem;
+  display: grid;
+  place-items: center;
+  min-height: 64px;
+  padding: .55rem .75rem;
   border: 1px solid var(--layout-line);
   border-radius: 8px;
-  background: var(--bg-soft);
-  color: var(--primary);
-  font-weight: 700;
+  background: var(--white);
+}
+.coverage-list img {
+  width: 7.5rem;
+  height: auto;
 }
 .coverage-card-wide { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 .coverage-card-wide h2 { margin-bottom: .35rem; }
