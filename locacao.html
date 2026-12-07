@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/script.js" defer></script>
-  <script src="assets/js/locacao.js" defer></script>
+  <script src="assets/js/locacao.js?v=horarios" defer></script>
 </head>
 <body class="page-locacao">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -64,6 +64,7 @@
     <section class="page-section" id="valores">
       <div class="container">
         <h2>Preços e horários</h2>
+        <p class="locacao-galeria-ajuda">A locação encerra às 18h aos sábados. Aos domingos, o espaço fica fechado.</p>
         <div class="locacao-planos">
           <article>
             <h3>Hora avulsa</h3>
@@ -134,11 +135,11 @@
             </div>
             <div>
               <label for="data">Data desejada</label>
-              <input id="data" name="data" type="date" required>
+              <input id="data" name="data" type="date" aria-describedby="restricao-locacao" required>
             </div>
             <div>
               <label for="modalidade">Modalidade</label>
-              <select id="modalidade" name="modalidade" required>
+              <select id="modalidade" name="modalidade" aria-describedby="restricao-locacao" required>
                 <option value="">Selecione</option>
                 <option value="hora">Hora avulsa · R$ 45</option>
                 <option value="manha">Manhã · 8h às 12h · R$ 140</option>
@@ -148,9 +149,10 @@
             </div>
             <div id="campo-hora" hidden>
               <label for="hora">Horário de início</label>
-              <input id="hora" name="hora" type="time" disabled>
+              <input id="hora" name="hora" type="time" aria-describedby="restricao-locacao" disabled>
             </div>
           </div>
+          <p id="restricao-locacao" role="status">Sábados até as 18h. Domingos fechado.</p>
           <p id="envio-locacao">Os dados entram na mensagem que você revisa e envia no WhatsApp. Evite incluir dados de pacientes.</p>
           <button class="btn btn-primary" type="submit" aria-describedby="envio-locacao">Continuar no WhatsApp</button>
         </form>
