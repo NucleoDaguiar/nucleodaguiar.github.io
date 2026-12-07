@@ -12,7 +12,7 @@
 <meta name="robots" content="index, follow"/>
 <meta name="theme-color" content="#1F4A43"/>
 
-<link rel="canonical" href="https://nucleodaguiar.github.io/nucleodaguiar-site/local.html"/>
+<link rel="canonical" href="https://nucleodaguiar.com.br/local.html"/>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -21,7 +21,6 @@
 
 <link rel="stylesheet" href="assets/css/style.css"/>
 
-<link rel="icon" href="favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon_32.png"/>
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon_16.png"/>
 <link rel="apple-touch-icon" href="assets/img/favicon_128.png"/>
@@ -29,14 +28,14 @@
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="Localização | Núcleo D’Aguiar"/>
 <meta property="og:description" content="Veja como chegar ao Núcleo D’Aguiar em Goiânia."/>
-<meta property="og:url" content="https://nucleodaguiar.github.io/nucleodaguiar-site/local.html"/>
-<meta property="og:image" content="https://nucleodaguiar.github.io/nucleodaguiar-site/assets/img/icone_header_256.png"/>
+<meta property="og:url" content="https://nucleodaguiar.com.br/local.html"/>
+<meta property="og:image" content="https://nucleodaguiar.com.br/assets/img/icone_header_256.png"/>
 <meta property="og:locale" content="pt_BR"/>
 
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Localização | Núcleo D’Aguiar"/>
 <meta name="twitter:description" content="Veja como chegar ao Núcleo D’Aguiar em Goiânia."/>
-<meta name="twitter:image" content="https://nucleodaguiar.github.io/nucleodaguiar-site/assets/img/icone_header_256.png"/>
+<meta name="twitter:image" content="https://nucleodaguiar.com.br/assets/img/icone_header_256.png"/>
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17385598203"></script>
@@ -49,17 +48,8 @@
 
 <!-- Event snippet for Clique WhatsApp – Núcleo D’Aguiar -->
 <script>
-  function gtag_report_conversion(url) {
-    var callback = function () {
-      if (typeof(url) !== 'undefined') {
-        window.open(url, '_blank', 'noopener,noreferrer');
-      }
-    };
-    gtag('event', 'conversion', {
-      'send_to': 'AW-17385598203/TA3UCOS7_4kcEPvZjOJA',
-      'event_callback': callback
-    });
-    return false;
+  function gtag_report_conversion() {
+    gtag('event', 'conversion', {'send_to': 'AW-17385598203/TA3UCOS7_4kcEPvZjOJA'});
   }
 
   /* Evento secundário opcional para clique no mapa */
@@ -80,13 +70,15 @@
 
 <body class="page-local">
 
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
 <header class="site-header">
 
 <div class="container header-wrap">
 
-<a href="index.html" class="brand" aria-label="Página inicial do Núcleo D’Aguiar">
+<a href="index.html" class="brand">
 
-<img src="assets/img/icone_header_256.png" alt="Ícone Núcleo D’Aguiar" class="brand-icon"/>
+<img src="assets/img/icone_header_256.png" alt="" class="brand-icon"/>
 
 <div class="brand-text">
 <span class="brand-title">Núcleo D’Aguiar</span>
@@ -102,9 +94,9 @@
 <a href="index.html">Início</a>
 <a href="sobre.html">Sobre</a>
 <a href="especialidades.html">Especialidades</a>
-<a href="equipe.html">Equipe</a>
+<a href="locacao.html" class="nav-locacao">Locação de salas</a>
 <a href="contato.html">Contato</a>
-<a href="local.html" class="active">Local</a>
+<a href="local.html" class="active" aria-current="page">Local</a>
 
 </nav>
 
@@ -112,7 +104,7 @@
    target="_blank"
    rel="noopener noreferrer"
    class="btn btn-primary desktop-cta"
-   onclick="return gtag_report_conversion('https://wa.me/5562991787997');">
+   onclick="if (typeof gtag_report_conversion === 'function') gtag_report_conversion();">
 Agendar consulta
 </a>
 
@@ -120,7 +112,7 @@ Agendar consulta
 
 </header>
 
-<main>
+<main id="conteudo">
 
 <section class="page-hero">
 
@@ -223,7 +215,7 @@ escuta qualificada e acolhimento humano.
 <li><a href="index.html">Início</a></li>
 <li><a href="sobre.html">Sobre</a></li>
 <li><a href="especialidades.html">Especialidades</a></li>
-<li><a href="equipe.html">Equipe</a></li>
+<li><a href="locacao.html" class="nav-locacao">Locação de salas</a></li>
 <li><a href="contato.html">Contato</a></li>
 </ul>
 
@@ -239,7 +231,7 @@ escuta qualificada e acolhimento humano.
 <a href="https://wa.me/5562991787997"
    target="_blank"
    rel="noopener noreferrer"
-   onclick="return gtag_report_conversion('https://wa.me/5562991787997');">
+   onclick="if (typeof gtag_report_conversion === 'function') gtag_report_conversion();">
 WhatsApp
 </a>
 </li>
@@ -275,7 +267,7 @@ target="_blank"
 rel="noopener noreferrer"
 class="floating-whatsapp"
 aria-label="Falar no WhatsApp"
-onclick="return gtag_report_conversion('https://wa.me/5562991787997');">
+onclick="if (typeof gtag_report_conversion === 'function') gtag_report_conversion();">
 
 WhatsApp
 

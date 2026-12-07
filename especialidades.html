@@ -11,14 +11,13 @@
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#1F4A43" />
 
-  <link rel="canonical" href="https://nucleodaguiar.github.io/nucleodaguiar-site/especialidades.html" />
+  <link rel="canonical" href="https://nucleodaguiar.com.br/especialidades.html" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
 
-  <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon_16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon_32.png" />
   <link rel="apple-touch-icon" sizes="128x128" href="assets/img/favicon_128.png" />
@@ -28,13 +27,13 @@
   <meta property="og:site_name" content="Núcleo D’Aguiar" />
   <meta property="og:title" content="Especialidades | Núcleo D’Aguiar – Psicologia em Goiânia" />
   <meta property="og:description" content="Psicoterapia, neuropsicologia e avaliações especializadas em Goiânia para crianças, adolescentes e adultos." />
-  <meta property="og:url" content="https://nucleodaguiar.github.io/nucleodaguiar-site/especialidades.html" />
-  <meta property="og:image" content="https://nucleodaguiar.github.io/nucleodaguiar-site/assets/img/icone_header_256.png" />
+  <meta property="og:url" content="https://nucleodaguiar.com.br/especialidades.html" />
+  <meta property="og:image" content="https://nucleodaguiar.com.br/assets/img/icone_header_256.png" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Especialidades | Núcleo D’Aguiar – Psicologia em Goiânia" />
   <meta name="twitter:description" content="Psicoterapia, neuropsicologia e avaliações especializadas em Goiânia para diferentes fases da vida." />
-  <meta name="twitter:image" content="https://nucleodaguiar.github.io/nucleodaguiar-site/assets/img/icone_header_256.png" />
+  <meta name="twitter:image" content="https://nucleodaguiar.com.br/assets/img/icone_header_256.png" />
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17385598203"></script>
@@ -47,17 +46,8 @@
 
   <!-- Event snippet for Clique WhatsApp – Núcleo D’Aguiar -->
   <script>
-    function gtag_report_conversion(url) {
-      var callback = function () {
-        if (typeof(url) !== 'undefined') {
-          window.open(url, '_blank', 'noopener,noreferrer');
-        }
-      };
-      gtag('event', 'conversion', {
-        'send_to': 'AW-17385598203/TA3UCOS7_4kcEPvZjOJA',
-        'event_callback': callback
-      });
-      return false;
+    function gtag_report_conversion() {
+      gtag('event', 'conversion', {'send_to': 'AW-17385598203/TA3UCOS7_4kcEPvZjOJA'});
     }
   </script>
 
@@ -325,10 +315,11 @@
 </head>
 
 <body class="page-especialidades">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
     <div class="container header-wrap">
-      <a href="index.html" class="brand" aria-label="Página inicial do Núcleo D’Aguiar">
-        <img src="assets/img/icone_header_256.png" alt="Ícone Núcleo D’Aguiar" class="brand-icon" />
+      <a href="index.html" class="brand">
+        <img src="assets/img/icone_header_256.png" alt="" class="brand-icon" />
         <div class="brand-text">
           <span class="brand-title">Núcleo D’Aguiar</span>
           <span class="brand-subtitle">Psicologia, Neurociências & Associados</span>
@@ -340,8 +331,8 @@
       <nav class="main-nav" id="menu-principal">
         <a href="index.html">Início</a>
         <a href="sobre.html">Sobre</a>
-        <a href="especialidades.html" class="active">Especialidades</a>
-        <a href="equipe.html">Equipe</a>
+        <a href="especialidades.html" class="active" aria-current="page">Especialidades</a>
+        <a href="locacao.html" class="nav-locacao">Locação de salas</a>
         <a href="contato.html">Contato</a>
         <a href="local.html">Local</a>
       </nav>
@@ -350,13 +341,13 @@
          target="_blank"
          rel="noopener noreferrer"
          class="btn btn-primary desktop-cta"
-         onclick="return gtag_report_conversion('https://wa.me/5562991787997');">
+         onclick="if (typeof gtag_report_conversion === 'function') gtag_report_conversion();">
         Agendar consulta
       </a>
     </div>
   </header>
 
-  <main>
+  <main id="conteudo">
     <section class="page-hero">
       <div class="container fade-up">
         <span class="eyebrow">Especialidades</span>
@@ -450,7 +441,7 @@
                target="_blank"
                rel="noopener noreferrer"
                class="btn btn-primary"
-               onclick="return gtag_report_conversion('https://wa.me/5562991787997');">Agendar consulta</a>
+               onclick="if (typeof gtag_report_conversion === 'function') gtag_report_conversion();">Agendar consulta</a>
             <a href="contato.html" class="btn-outline-soft">Falar com a clínica</a>
           </div>
         </div>
@@ -472,7 +463,7 @@
           <li><a href="index.html">Início</a></li>
           <li><a href="sobre.html">Sobre</a></li>
           <li><a href="especialidades.html">Especialidades</a></li>
-          <li><a href="equipe.html">Equipe</a></li>
+          <li><a href="locacao.html" class="nav-locacao">Locação de salas</a></li>
           <li><a href="contato.html">Contato</a></li>
         </ul>
       </div>
@@ -483,7 +474,7 @@
           <li><a href="https://wa.me/5562991787997"
                  target="_blank"
                  rel="noopener noreferrer"
-                 onclick="return gtag_report_conversion('https://wa.me/5562991787997');">WhatsApp</a></li>
+                 onclick="if (typeof gtag_report_conversion === 'function') gtag_report_conversion();">WhatsApp</a></li>
           <li><a href="https://instagram.com/nucleo.daguiar" target="_blank" rel="noopener noreferrer">Instagram</a></li>
           <li>Av. T-1, 1536 - Setor Bueno - Galeria Donato Ferreira, Goiânia - GO</li>
         </ul>
@@ -500,7 +491,7 @@
      rel="noopener noreferrer"
      class="floating-whatsapp"
      aria-label="Falar no WhatsApp"
-     onclick="return gtag_report_conversion('https://wa.me/5562991787997');">
+     onclick="if (typeof gtag_report_conversion === 'function') gtag_report_conversion();">
     WhatsApp
   </a>
 
