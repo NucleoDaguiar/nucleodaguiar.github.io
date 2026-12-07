@@ -2278,9 +2278,6 @@ ul {
 .main-nav .nav-locacao.active { background: var(--primary); color: white; }
 .main-nav .nav-locacao::after { display: none; }
 
-.hero-foto { padding: 0; overflow: hidden; }
-.hero-foto img { width: 100%; height: 100%; object-fit: cover; }
-
 .locacao-destaque {
   display: flex;
   flex-wrap: wrap;
@@ -2292,18 +2289,18 @@ ul {
   background: var(--primary);
   color: white;
 }
-.locacao-destaque h2 { color: inherit; font-size: clamp(1.8rem, 4vw, 2.65rem); }
+.locacao-destaque h2 { color: inherit; font-size: clamp(1.6rem, 3vw, 2.35rem); }
 .locacao-destaque .btn { background: white; color: var(--primary); }
 .locacao-destaque .btn:focus-visible { outline-color: white; }
 
 .locacao-hero { padding: clamp(2rem, 5vw, 5rem) 0; background: var(--bg-soft); }
-.locacao-hero h1 { font-size: clamp(2.35rem, 5vw, 4.5rem); line-height: 1.06; margin: .55rem 0 1rem; }
+.locacao-hero h1 { font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.06; margin: .55rem 0 1rem; }
 .locacao-hero img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: var(--radius); }
 .locacao-grid, .locacao-planos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 4vw, 3.5rem); }
 .locacao-grid { align-items: start; }
 .locacao-hero .locacao-grid { align-items: center; }
 .locacao-acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.55rem; }
-.page-locacao h2 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.12; margin-bottom: 1.25rem; }
+.page-locacao h2 { font-size: clamp(1.65rem, 3vw, 2.45rem); line-height: 1.12; margin-bottom: 1.25rem; }
 .page-locacao .page-section { padding-block: clamp(2.5rem, 6vw, 5rem); }
 .page-locacao section[id] { scroll-margin-top: 9rem; }
 .locacao-planos article, #form-locacao {
@@ -2353,16 +2350,17 @@ ul {
 }
 
 /* Hierarquia das páginas inicial e de locação */
+.hero-home { padding-block: clamp(2.25rem, 6vw, 5rem); }
+.hero-inicio { max-width: 48rem; }
 .hero-home .hero-copy { text-align: left; }
 .hero-home .hero-copy h1 {
-  max-width: 10.5em;
-  margin: .6rem 0 .9rem;
-  font-size: clamp(2.5rem, 5vw, 4.8rem);
-  line-height: 1.02;
+  max-width: 20ch;
+  margin: 0 0 .7rem;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.08;
 }
-.hero-home .hero-copy p { margin-inline: 0; max-width: 39ch; }
-.hero-home .hero-copy .home-local { color: #8a4b2d; font-size: .76rem; }
-.hero-acoes { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; align-items: center; margin-top: 1.35rem; }
+.hero-home .hero-copy p { margin-inline: 0; max-width: 47ch; }
+.hero-acoes { display: flex; flex-wrap: wrap; gap: .55rem 1.25rem; align-items: center; margin-top: 1.25rem; }
 .hero-link {
   display: inline-flex;
   align-items: center;
@@ -2372,10 +2370,13 @@ ul {
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.hero-home .hero-mini-highlights { justify-content: flex-start; margin-top: 1.3rem; }
-.hero-home .hero-mini-highlights span { box-shadow: none; border: 1px solid var(--border); }
-.hero-home .hero-foto { align-self: stretch; min-height: 100%; }
-.hero-foto img { aspect-ratio: 4 / 3; }
+#conteudo:has(.hero-inicio) :is(.section-heading, .section-copy, .cta-section) h2 {
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  line-height: 1.18;
+}
+.locacao-galeria-ajuda { margin-bottom: 1rem; }
+.locacao-galeria a { display: block; }
+.locacao-galeria a:focus-visible { outline-offset: -4px; }
 
 .locacao-destaque h2, .locacao-hero h1, .page-locacao h2 {
   font-family: "Cormorant Garamond", Georgia, serif;
@@ -2388,7 +2389,7 @@ ul {
   border-inline-start: 1px solid rgb(255 255 255 / 42%);
 }
 .locacao-destaque-valores strong { font-size: 1.35rem; white-space: nowrap; }
-.locacao-hero h1 { max-width: 12ch; color: var(--primary); }
+.locacao-hero h1 { max-width: 18ch; color: var(--primary); }
 .locacao-hero h1 + p { max-width: 48ch; }
 .locacao-hero img { box-shadow: var(--shadow); }
 .locacao-planos article { border-top: 3px solid var(--primary); }
@@ -2406,12 +2407,10 @@ ul {
 .locacao-form-linha { grid-column: 1 / -1; }
 #envio-locacao { font-size: .9rem; }
 
-@media (max-width: 860px) {
-  .hero-home .hero-foto { min-height: 0; }
-  .hero-home .hero-copy h1 { max-width: 14ch; }
-}
 @media (max-width: 640px) {
   .locacao-destaque-valores { border: 0; padding: 0; width: 100%; }
   .locacao-form-campos { grid-template-columns: 1fr; }
   .locacao-hero h1 { max-width: 15ch; }
 }
+
+.team-home-card-horizontal.team-home-text { grid-template-columns: 1fr; }
