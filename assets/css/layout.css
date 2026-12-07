@@ -61,9 +61,6 @@ body { line-height: 1.55; }
 .rental-panel h2, .rental-panel .text-link { color: inherit; }
 .rental-panel :focus-visible { outline-color: white; }
 .rental-panel .btn-secondary { background: var(--surface); color: var(--primary); }
-.rental-rates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: .6rem 1rem; padding-block: .65rem; border-block: 1px solid rgb(255 255 255 / 36%); }
-.rental-rates dt { font-size: .875rem; }
-.rental-rates dd { font-size: 1.4rem; font-weight: 700; }
 
 .content-section > h2, .rental-overview h2 { margin-bottom: .7rem; }
 .info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
@@ -132,4 +129,39 @@ body { line-height: 1.55; }
   .page-content .info-grid, .page-content .locacao-galeria { grid-template-columns: 1fr; }
   .rate-grid { grid-template-columns: 1fr; }
   .location-map, .location-map iframe { min-height: 16rem; }
+}
+
+
+.clinic-label {
+  color: #8a4b2d;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.coverage-card {
+  display: grid;
+  gap: .75rem;
+  align-content: center;
+  justify-items: start;
+  padding: clamp(1rem, 2.75vw, 1.75rem);
+  background: var(--surface);
+  border: 1px solid var(--layout-line);
+  border-top: 3px solid var(--primary);
+  border-radius: var(--layout-radius);
+}
+.coverage-card p { color: var(--muted); max-width: 51ch; }
+.coverage-list { display: flex; flex-wrap: wrap; gap: .45rem; }
+.coverage-list li {
+  padding: .36rem .7rem;
+  border: 1px solid var(--layout-line);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+.coverage-card-wide { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.coverage-card-wide h2 { margin-bottom: .35rem; }
+.content-section .section-title-row { justify-content: space-between; }
+
+@media (max-width: 640px) {
+  .coverage-card-wide { grid-template-columns: 1fr; }
 }
