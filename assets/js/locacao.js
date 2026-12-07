@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
     hora.setCustomValidity(
       sabado && avulsa && hora.validity.rangeOverflow ? avisoSabado : ""
     );
-    const aviso = domingo ? avisoDomingo : sabado ? avisoSabado : "Sábados até as 18h. Domingos fechado.";
+    const aviso = domingo ? avisoDomingo : sabado ? avisoSabado : "Sábados até as 18h. Fechado aos domingos.";
     if (restricao.textContent !== aviso) {
       restricao.textContent = aviso;
     }

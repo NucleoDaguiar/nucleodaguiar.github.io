@@ -76,6 +76,7 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="assets/css/layout.css">
 </head>
 
 <body class="page-sobre">
@@ -116,109 +117,37 @@
   </header>
 
   <main id="conteudo">
-
-    <section class="page-hero">
-      <div class="container">
-        <span class="eyebrow">Sobre</span>
-
-        <h1 class="hero-title">
-          Sobre o Núcleo D’Aguiar
-        </h1>
-
-        <p>Clínica de psicologia e neuropsicologia em Goiânia.</p>
-      </div>
+  <div class="container page-content">
+    <section class="page-intro">
+      <h1>Sobre o Núcleo D’Aguiar</h1>
+      <p>Clínica de psicologia e neuropsicologia no Setor Bueno, em Goiânia.</p>
     </section>
-
-    <section class="page-section">
-      <div class="container sobre-container">
-        <div class="sobre-editorial fade-up">
-
-          <h2>Nossa história</h2>
-
-          <p>O Núcleo D’Aguiar surgiu da proposta de oferecer cuidado psicológico acessível e fundamentado em ciência.</p>
-
-          <p>Na infância, o trabalho inclui desenvolvimento e orientação familiar. Na adolescência, inclui psicoterapia e orientação vocacional. Para adultos, a clínica oferece terapia cognitivo-comportamental, avaliações psicológicas e neuropsicológicas e terapia de casal.</p>
-
-        </div>
-      </div>
+    <section class="content-section" aria-labelledby="historia">
+      <h2 id="historia">Nossa história</h2>
+      <div class="story-panel"><p>O Núcleo D’Aguiar surgiu da proposta de oferecer cuidado psicológico acessível e fundamentado em ciência.</p><p>O atendimento inclui orientação familiar na infância e psicoterapia e orientação vocacional na adolescência. Para adultos, inclui terapia cognitivo-comportamental, avaliações psicológicas e neuropsicológicas e terapia de casal.</p></div>
     </section>
-
-    <section class="page-section mvv-section">
-      <div class="container sobre-container">
-
-        <div class="mvv-header fade-up">
-          <span class="eyebrow">Base institucional</span>
-          <h2>Missão, visão e valores</h2>
-
-        </div>
-
-        <div class="mvv-grid">
-
-          <article class="mvv-card fade-up">
-            <div class="mvv-icon">🧭</div>
-            <h3>Missão</h3>
-            <p>Oferecer cuidado psicológico e neuropsicológico baseado em evidências, com escuta e comunicação clara.</p>
-          </article>
-
-          <article class="mvv-card fade-up">
-            <div class="mvv-icon">🌿</div>
-            <h3>Visão</h3>
-            <p>Ser uma referência em cuidado psicológico em Goiânia.</p>
-          </article>
-
-          <article class="mvv-card fade-up">
-            <div class="mvv-icon">🤝</div>
-            <h3>Valores</h3>
-            <p>Acessibilidade, respeito, autonomia e responsabilidade clínica.</p>
-          </article>
-
-        </div>
-
-        <div class="seo-local-note fade-up">
-          Atendimento psicológico em Goiânia com foco em psicoterapia, avaliação psicológica e avaliação neuropsicológica, integrando escuta qualificada, técnica e cuidado personalizado.
-        </div>
-
-      </div>
+    <section class="content-section" aria-labelledby="valores-clinica">
+      <h2 id="valores-clinica">Missão, visão e valores</h2>
+      <div class="info-grid ">
+      <article class="info-card"><h3>Missão</h3><p>Oferecer cuidado psicológico e neuropsicológico baseado em evidências, com escuta e comunicação clara.</p></article>
+      <article class="info-card"><h3>Visão</h3><p>Ser uma referência em cuidado psicológico em Goiânia.</p></article>
+      <article class="info-card"><h3>Valores</h3><p>Acessibilidade, respeito, autonomia e responsabilidade clínica.</p></article>
+    </div>
     </section>
-
-    <section class="cta-section">
-      <div class="container">
-        <div class="cta-premium fade-up">
-          <div>
-            <h2>Deseja iniciar seu acompanhamento?</h2>
-
-          </div>
-
-          <div class="cta-premium-actions">
-            <a href="https://wa.me/5562991787997"
-               class="btn btn-primary"
-               target="_blank"
-               rel="noopener noreferrer"
-               onclick="if (typeof gtag_report_conversion === 'function') gtag_report_conversion();">
-              Agendar consulta
-            </a>
-            <a href="contato.html" class="btn-outline-soft">Ver formas de contato</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <div class="page-action"><p>Conheça os atendimentos da clínica.</p><a class="btn btn-secondary" href="especialidades.html">Ver especialidades</a></div>
+  </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-bottom">
-      <p>© Núcleo D’Aguiar. Todos os direitos reservados.</p>
+    <div class="container site-footer-content">
+      <div><strong>Núcleo D’Aguiar</strong><p>Psicologia, Neurociências &amp; Associados</p></div>
+      <nav aria-label="Rodapé">
+        <a href="contato.html">Contato</a>
+        <a href="local.html">Como chegar</a>
+        <a href="https://www.instagram.com/nucleo.daguiar/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
     </div>
   </footer>
-
-  <a href="https://wa.me/5562991787997"
-     class="floating-whatsapp"
-     target="_blank"
-     rel="noopener noreferrer"
-     aria-label="Fale conosco pelo WhatsApp"
-     onclick="if (typeof gtag_report_conversion === 'function') gtag_report_conversion();">
-    WhatsApp
-  </a>
 
   <script src="assets/js/script.js" defer></script>
 

@@ -53,19 +53,15 @@
   }
 
   /* Evento secundário opcional para clique no mapa */
-  function gtag_report_maps_click(url) {
+  function gtag_report_maps_click() {
     gtag('event', 'click_maps', {
       'event_category': 'engagement',
       'event_label': 'Abrir rota no Google Maps'
     });
-
-    if (typeof(url) !== 'undefined') {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-    return false;
   }
 </script>
 
+  <link rel="stylesheet" href="assets/css/layout.css">
 </head>
 
 <body class="page-local">
@@ -113,153 +109,42 @@ Agendar consulta
 </header>
 
 <main id="conteudo">
-
-<section class="page-hero">
-
-<div class="container fade-up">
-
-<span class="eyebrow">Localização</span>
-
-<h1>Como chegar à clínica</h1>
-
-<p>A clínica fica no Setor Bueno, em Goiânia.</p>
-
-</div>
-
-</section>
-
-<section class="page-section">
-
-<div class="container split-section fade-up">
-
-<div class="section-copy">
-
-<h2>Endereço da clínica</h2>
-
-<p>
-📍 Av. T-1, 1536<br>
-Galeria Donato Ferreira – Sala 106<br>
-Setor Bueno – Goiânia – GO
-</p>
-
-<div class="hero-actions">
-
-<a
-href="https://maps.app.goo.gl/ekH7ZqNXtSfvfyAc9"
-target="_blank"
-rel="noopener noreferrer"
-class="btn btn-secondary"
-onclick="return gtag_report_maps_click('https://maps.app.goo.gl/ekH7ZqNXtSfvfyAc9');">
-
-Abrir rota no Google Maps
-
-</a>
-
-</div>
-
-</div>
-
-<div class="map-box">
-
-<iframe
+  <div class="container page-content">
+    <section class="page-intro">
+      <h1>Como chegar</h1>
+      <p>O Núcleo D’Aguiar fica na Galeria Donato Ferreira, no Setor Bueno.</p>
+    </section>
+    <div class="location-grid">
+      <section class="info-card contact-card">
+        <h2>Endereço</h2>
+        <p>Av. T-1, 1536, Galeria Donato Ferreira, sala 106<br>Setor Bueno, Goiânia – GO</p>
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://maps.app.goo.gl/ekH7ZqNXtSfvfyAc9" target="_blank" rel="noopener noreferrer" onclick="if (typeof gtag_report_maps_click === 'function') gtag_report_maps_click();">Abrir rota no Google Maps</a>
+          <a class="text-link" href="contato.html">Falar com a clínica</a>
+        </div>
+      </section>
+      <div class="location-map"><iframe
 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3821.5735804825417!2d-49.273861!3d-16.698208699999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935ef149ebe3be7b%3A0x87077531e3fd5598!2sN%C3%BAcleo%20D%27Aguiar%20-%20Psicologia%2C%20Neuroci%C3%AAncias%20%26%20Associados!5e0!3m2!1spt-BR!2sbr!4v1773277249448!5m2!1spt-BR!2sbr"
 loading="lazy"
 allowfullscreen=""
 referrerpolicy="no-referrer-when-downgrade"
 title="Mapa da localização do Núcleo D’Aguiar">
 
-</iframe>
-
-</div>
-
-</div>
-
-</section>
-
-</main>
+</iframe></div>
+    </div>
+  </div>
+  </main>
 
 <footer class="site-footer">
-
-<div class="container footer-grid">
-
-<div>
-
-<h3>Núcleo D’Aguiar</h3>
-
-<p>Psicologia, Neurociências & Associados</p>
-
-<p>
-Cuidado psicológico com base científica,
-escuta qualificada e acolhimento humano.
-</p>
-
-</div>
-
-<div>
-
-<h4>Navegação</h4>
-
-<ul>
-<li><a href="index.html">Início</a></li>
-<li><a href="sobre.html">Sobre</a></li>
-<li><a href="especialidades.html">Especialidades</a></li>
-<li><a href="locacao.html" class="nav-locacao">Locação de salas</a></li>
-<li><a href="contato.html">Contato</a></li>
-</ul>
-
-</div>
-
-<div>
-
-<h4>Contato</h4>
-
-<ul>
-
-<li>
-<a href="https://wa.me/5562991787997"
-   target="_blank"
-   rel="noopener noreferrer"
-   onclick="if (typeof gtag_report_conversion === 'function') gtag_report_conversion();">
-WhatsApp
-</a>
-</li>
-
-<li>
-<a href="https://instagram.com/nucleo.daguiar" target="_blank" rel="noopener noreferrer">
-Instagram
-</a>
-</li>
-
-<li>
-Av. T-1, 1536 – Setor Bueno<br>
-Galeria Donato Ferreira – Goiânia – GO
-</li>
-
-</ul>
-
-</div>
-
-</div>
-
-<div class="container footer-bottom">
-
-<p>© Núcleo D’Aguiar. Todos os direitos reservados.</p>
-
-</div>
-
-</footer>
-
-<a
-href="https://wa.me/5562991787997"
-target="_blank"
-rel="noopener noreferrer"
-class="floating-whatsapp"
-aria-label="Falar no WhatsApp"
-onclick="if (typeof gtag_report_conversion === 'function') gtag_report_conversion();">
-
-WhatsApp
-
-</a>
+    <div class="container site-footer-content">
+      <div><strong>Núcleo D’Aguiar</strong><p>Psicologia, Neurociências &amp; Associados</p></div>
+      <nav aria-label="Rodapé">
+        <a href="contato.html">Contato</a>
+        <a href="local.html">Como chegar</a>
+        <a href="https://www.instagram.com/nucleo.daguiar/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
+    </div>
+  </footer>
 
 <script src="assets/js/script.js"></script>
 
