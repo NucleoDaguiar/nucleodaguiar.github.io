@@ -117,3 +117,16 @@
   .editorial-grid, .editorial-grid.three-columns, .journal-gallery, .institutional-footer, .consultation-steps { grid-template-columns: 1fr; }
   .site-editorial .page-content { width: calc(100% - 32px); }
 }
+
+
+.site-editorial .assessment-intro {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+}
+.assessment-intro h1 { margin-bottom: .6rem; }
+.assessment-intro img { width: 100%; height: auto; border-radius: 14px; }
+@media (max-width: 760px) {
+  .site-editorial .assessment-intro { grid-template-columns: 1fr; }
+  .assessment-intro img { max-width: 21rem; }
+}
