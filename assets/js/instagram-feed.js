@@ -1,6 +1,6 @@
 const postsSection = document.querySelector(".instagram-posts");
 const feed = postsSection.querySelector(".instagram-feed");
-const snapshotUrl = "https://raw.githubusercontent.com/NucleoDaguiar/nucleodaguiar.github.io/instagram-feed/posts.json";
+const snapshotUrl = "https://raw.githubusercontent.com/NucleoDaguiar/nucleodaguiar.github.io/refs/heads/instagram-feed/posts.json";
 let lastSnapshot = "";
 
 function postItem(post, index) {
@@ -22,7 +22,7 @@ function postItem(post, index) {
 }
 
 async function loadPosts() {
-  const response = await fetch(snapshotUrl, { referrerPolicy: "no-referrer" });
+  const response = await fetch(snapshotUrl, { cache: "no-cache", referrerPolicy: "no-referrer" });
   if (!response.ok) return;
 
   const posts = await response.json();
