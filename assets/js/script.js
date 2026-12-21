@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
      MENU MOBILE
   ========================= */
   if (toggle && nav) {
+    toggle.closest(".header-wrap").classList.add("menu-ready");
     const closeMenu = () => {
       nav.classList.remove("open");
       toggle.setAttribute("aria-expanded", "false");
@@ -50,40 +51,13 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  /* =========================
-     ANIMAÇÃO FADE-UP
-  ========================= */
-  const animatedElements = document.querySelectorAll(".fade-up");
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (animatedElements.length) {
-    if (prefersReducedMotion) {
-      animatedElements.forEach((element) => {
-        element.classList.add("visible");
-      });
-    } else if ("IntersectionObserver" in window) {
-      document.documentElement.classList.add("motion-ready");
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        {
-          threshold: 0.15
-        }
-      );
-
-      animatedElements.forEach((element) => {
-        observer.observe(element);
-      });
-    } else {
-      animatedElements.forEach((element) => {
-        element.classList.add("visible");
-      });
-    }
+  const map = document.querySelector(".map-disclosure");
+  if (map) {
+    const frame = map.querySelector("iframe[data-src]");
+    map.addEventListener("toggle", () => {
+      if (map.open && !frame.hasAttribute("src")) {
+        frame.src = frame.dataset.src;
+      }
+    });
   }
 });
