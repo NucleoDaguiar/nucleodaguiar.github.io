@@ -68,13 +68,15 @@ def main():
     if not token:
         print("Integração pendente: configure a autorização da conta no segredo INSTAGRAM_ACCESS_TOKEN.")
         return
-    graph = "https://graph.instagram.com/v27.0"
-    account = request(f"{graph}/me?fields=user_id,username", token)
-    if "data" in account:
-        (account,) = account["data"]
-    if account.get("username", "").lower() != "ereniz.psi":
-        raise SystemExit("O token não pertence ao perfil @ereniz.psi.")
-    account_id = account["user_id"]
+    graph = "https://graph.facebook.com/v27.0"
+    accounts = request(f"{graph}/me/assigned_instagram_accounts?fields=id,username", token)
+    account = next(
+        (item for item in accounts["data"] if item.get("username", "").lower() == "ereniz.psi"),
+        None,
+    )
+    if account is None:
+        raise SystemExit("O token não dá acesso ao perfil @ereniz.psi.")
+    account_id = account["id"]
     if not str(account_id).isdigit():
         raise SystemExit("A Meta retornou um identificador de perfil inválido.")
     query = urlencode({
