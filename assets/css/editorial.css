@@ -130,3 +130,16 @@
   .site-editorial .assessment-intro { grid-template-columns: 1fr; }
   .assessment-intro img { max-width: 21rem; }
 }
+
+.site-editorial a.instagram-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+}
+.instagram-link::before {
+  content: "";
+  flex: 0 0 1.15em;
+  height: 1.15em;
+  background: currentColor;
+  mask: url("../img/instagram.svg") center / contain no-repeat;
+}
