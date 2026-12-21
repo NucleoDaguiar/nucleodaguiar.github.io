@@ -143,3 +143,24 @@
   background: currentColor;
   mask: url("../img/instagram.svg") center / contain no-repeat;
 }
+.home-carousel { min-width: 0; }
+.home-carousel [hidden] { display: none; }
+.home-carousel figcaption { min-height: 2.6em; }
+.carousel-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .4rem;
+}
+.carousel-actions button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: .35rem .65rem;
+  border: 1px solid var(--layout-line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.carousel-actions button:hover { background: var(--bg); }
