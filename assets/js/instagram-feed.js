@@ -2,6 +2,8 @@ const storiesSection = document.querySelector(".instagram-posts");
 const feed = storiesSection.querySelector(".instagram-feed");
 const snapshotUrl = "https://raw.githubusercontent.com/NucleoDaguiar/nucleodaguiar.github.io/instagram-feed/stories.json";
 const profileStories = "https://www.instagram.com/stories/ereniz.psi/";
+let lastSnapshot = "";
+let expiryTimers = [];
 
 function storyItem(story, index) {
   const item = document.createElement("li");
@@ -44,16 +46,28 @@ async function loadStories() {
     Date.parse(story.expires) > now
   ).slice(0, 3);
 
+  const snapshot = JSON.stringify(active);
+  if (snapshot === lastSnapshot) return;
+  lastSnapshot = snapshot;
+  expiryTimers.forEach((timer) => window.clearTimeout(timer));
   feed.replaceChildren(...active.map(storyItem));
   storiesSection.hidden = !active.length;
-  for (const [index, item] of Array.from(feed.children).entries()) {
+  expiryTimers = Array.from(feed.children).map((item, index) =>
     window.setTimeout(() => {
       item.remove();
       storiesSection.hidden = !feed.children.length;
-    }, Date.parse(active[index].expires) - now);
+    }, Date.parse(active[index].expires) - now)
+  );
+}
+
+async function refreshStories() {
+  try {
+    await loadStories();
+  } catch {
+    // Keep any still-active Stories and the Instagram link available.
+  } finally {
+    window.setTimeout(refreshStories, 120_000);
   }
 }
 
-loadStories().catch(() => {
-  // The profile link remains available if the feed cannot be loaded.
-});
+refreshStories();
