@@ -1,4 +1,4 @@
-name: Atualizar Stories do Instagram
+name: Atualizar publicações do Instagram
 
 on:
   schedule:
@@ -19,9 +19,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Atualizar os Stories ativos
+      - name: Atualizar as três publicações recentes
         env:
-          META_STORIES_ACCESS_TOKEN: ${{ secrets.META_STORIES_ACCESS_TOKEN }}
-          INSTAGRAM_STORIES_ACCOUNT_ID: ${{ vars.INSTAGRAM_STORIES_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           GH_TOKEN: ${{ github.token }}
         run: python .github/scripts/atualizar-instagram.py

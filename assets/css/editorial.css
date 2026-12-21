@@ -195,7 +195,7 @@
   min-width: 0;
   display: grid;
   place-items: center;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 8px;
   background: var(--bg-soft);
