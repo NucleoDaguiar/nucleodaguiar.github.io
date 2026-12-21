@@ -6,10 +6,23 @@ const toggle = carousel.querySelector("[data-carousel-toggle]");
 let current = 0;
 let timer;
 
-function showPhoto(step) {
-  slides[current].hidden = true;
-  current = (current + step + slides.length) % slides.length;
-  slides[current].hidden = false;
+let switching = false;
+
+async function showPhoto(step) {
+  if (switching) return;
+  switching = true;
+  const next = (current + step + slides.length) % slides.length;
+
+  try {
+    await slides[next].querySelector("img").decode();
+    slides[current].hidden = true;
+    slides[next].hidden = false;
+    current = next;
+  } catch {
+    // Keep the current photo visible if the next image cannot load.
+  } finally {
+    switching = false;
+  }
 }
 
 function pause() {
