@@ -1,8 +1,9 @@
-"""Refresh the three public thumbnails shown under the Instagram profile link."""
+"""Refresh the three active Stories shown under the Instagram profile link."""
 
 import base64
 import json
 import os
+from datetime import datetime, timedelta, timezone
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
@@ -18,24 +19,23 @@ def request(url, token, body=None, method=None):
         return json.load(response)
 
 
-def public_posts(media):
-    posts = []
-    for post in sorted(media, key=lambda item: item["timestamp"], reverse=True):
-        link = post.get("permalink", "")
-        image = post.get("thumbnail_url") if post.get("media_type") == "VIDEO" else post.get("media_url")
-        parsed_link = urlparse(link)
-        if not image or parsed_link.scheme != "https" or parsed_link.hostname != "www.instagram.com":
+def active_stories(media, now):
+    stories = []
+    for item in media:
+        url = item.get("media_url", "")
+        kind = item.get("media_type", "")
+        timestamp = item.get("timestamp")
+        if urlparse(url).scheme != "https" or kind not in {"IMAGE", "VIDEO"} or not timestamp:
             continue
-        if urlparse(image).scheme != "https":
-            continue
-        caption = " ".join(post.get("caption", "").split())
-        posts.append({"url": link, "image": image, "caption": caption[:140]})
-        if len(posts) == 3:
-            break
-    return posts
+        published = datetime.fromisoformat(timestamp)
+        expires = published + timedelta(hours=24)
+        if published <= now < expires:
+            stories.append((published, {"media": url, "type": kind, "expires": expires.isoformat()}))
+    stories.sort(key=lambda story: story[0], reverse=True)
+    return [story for _, story in stories[:3]]
 
 
-def publish(posts, token):
+def publish(stories, token):
     branch = "instagram-feed"
     api = "https://api.github.com/repos/" + os.environ["GITHUB_REPOSITORY"]
     try:
@@ -48,9 +48,9 @@ def publish(posts, token):
             "sha": os.environ["GITHUB_SHA"],
         })
 
-    file_url = f"{api}/contents/posts.json"
-    raw = json.dumps(posts, ensure_ascii=False, indent=2).encode()
-    body = {"message": "Atualiza publicações públicas do Instagram", "branch": branch,
+    file_url = f"{api}/contents/stories.json"
+    raw = json.dumps(stories, ensure_ascii=False, indent=2).encode()
+    body = {"message": "Atualiza Stories ativos do Instagram", "branch": branch,
             "content": base64.b64encode(raw).decode()}
     try:
         current = request(f"{file_url}?ref={branch}", token)
@@ -64,23 +64,20 @@ def publish(posts, token):
 
 
 def main():
-    token = os.environ.get("INSTAGRAM_ACCESS_TOKEN")
-    if not token:
-        print("Integração pendente: configure a autorização da conta no segredo INSTAGRAM_ACCESS_TOKEN.")
+    token = os.environ.get("META_STORIES_ACCESS_TOKEN")
+    account_id = os.environ.get("INSTAGRAM_STORIES_ACCOUNT_ID", "")
+    if not token or not account_id:
+        print("Integração pendente: configure a autorização do Facebook e o ID profissional do Instagram.")
         return
-    graph = "https://graph.instagram.com"
-    account = request(f"{graph}/me?fields=user_id,username", token)
+    if not account_id.isdecimal():
+        raise SystemExit("O identificador profissional do Instagram deve ser numérico.")
+    graph = "https://graph.facebook.com/v26.0"
+    account = request(f"{graph}/{account_id}?fields=username", token)
     if account.get("username", "").lower() != "ereniz.psi":
-        raise SystemExit("O token não pertence ao perfil @ereniz.psi.")
-    account_id = account["user_id"]
-    if not str(account_id).isdigit():
-        raise SystemExit("A Meta retornou um identificador de perfil inválido.")
-    query = urlencode({
-        "fields": "caption,media_type,media_url,thumbnail_url,permalink,timestamp",
-        "limit": 12,
-    })
-    result = request(f"{graph}/{account_id}/media?{query}", token)
-    publish(public_posts(result["data"]), os.environ["GH_TOKEN"])
+        raise SystemExit("A conta autorizada precisa ser @ereniz.psi.")
+    query = urlencode({"fields": "media_type,media_url,timestamp", "limit": 100})
+    result = request(f"{graph}/{account_id}/stories?{query}", token)
+    publish(active_stories(result["data"], datetime.now(timezone.utc)), os.environ["GH_TOKEN"])
 
 
 if __name__ == "__main__":

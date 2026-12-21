@@ -171,18 +171,6 @@
   gap: .55rem;
   margin-top: .6rem;
 }
-.instagram-feed a {
-  display: grid;
-  align-items: center;
-  justify-items: center;
-  aspect-ratio: 1;
-  background: var(--bg-soft);
-  border-radius: 8px;
-  color: var(--primary);
-  overflow: hidden;
-  text-align: center;
-}
-.instagram-feed img { width: 100%; height: 100%; object-fit: cover; }
 .rental-slot-fieldset { min-width: 0; border: 0; margin-bottom: .65rem; }
 .rental-slot-fieldset legend { margin-bottom: .4rem; color: var(--primary); font-weight: 700; }
 .rental-slot-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: .35rem; }
@@ -198,3 +186,13 @@
 }
 #form-locacao .rental-slot-options input { display: inline; width: 1rem; min-height: 1rem; margin: 0; accent-color: var(--primary); }
 #locacao-valor { font-weight: 700; color: var(--primary); }
+.instagram-feed li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+.instagram-feed li :is(img, video) { width: 100%; height: 100%; object-fit: contain; }
+.instagram-feed li a { padding: .3rem; color: var(--primary); text-align: center; text-decoration: underline; }
