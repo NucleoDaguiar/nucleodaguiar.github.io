@@ -183,3 +183,18 @@
   text-align: center;
 }
 .instagram-feed img { width: 100%; height: 100%; object-fit: cover; }
+.rental-slot-fieldset { min-width: 0; border: 0; margin-bottom: .65rem; }
+.rental-slot-fieldset legend { margin-bottom: .4rem; color: var(--primary); font-weight: 700; }
+.rental-slot-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: .35rem; }
+#form-locacao .rental-slot-options label {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding-inline: .5rem;
+  border: 1px solid var(--layout-line);
+  border-radius: 7px;
+  cursor: pointer;
+}
+#form-locacao .rental-slot-options input { display: inline; width: 1rem; min-height: 1rem; margin: 0; accent-color: var(--primary); }
+#locacao-valor { font-weight: 700; color: var(--primary); }

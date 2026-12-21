@@ -1,9 +1,21 @@
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector("#form-locacao");
-  const { nome, profissao, atividade, sala, data, modalidade, hora } = form.elements;
-  const campoHora = document.querySelector("#campo-hora");
+  const { nome, profissao, atividade, sala, data, modalidade } = form.elements;
+  const campoHorarios = document.querySelector("#horarios-dia");
+  const opcoes = campoHorarios.querySelector(".rental-slot-options");
   const restricao = document.querySelector("#restricao-locacao");
+  const valor = document.querySelector("#locacao-valor");
   const turnoNoturno = modalidade.querySelector('[value="noite"]');
+  const horarios = Array.from({ length: 10 }, (_, index) => {
+    const inicio = 8 + index;
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.value = inicio + "h às " + (inicio + 1) + "h";
+    const label = document.createElement("label");
+    label.append(input, " " + input.value);
+    opcoes.append(label);
+    return input;
+  });
 
   data.min = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "America/Sao_Paulo",
@@ -14,50 +26,42 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function atualizarHorario() {
     const dia = data.valueAsDate?.getUTCDay();
-    const sabado = dia === 6;
-    const domingo = dia === 0;
-    const avisoSabado = "A última hora avulsa de sábado começa às 17h. O turno da noite está fechado.";
+    const fimDeSemana = dia === 0 || dia === 6;
+    turnoNoturno.disabled = fimDeSemana;
+    if (fimDeSemana && modalidade.value === "noite") {
+      modalidade.value = "dia";
+    }
+
+    const noturno = modalidade.value === "noite";
+    campoHorarios.hidden = noturno;
+    campoHorarios.disabled = noturno;
+    const escolhidos = horarios.filter((horario) => horario.checked);
+    const total = noturno || escolhidos.length >= 4 ? 140 : escolhidos.length * 40;
+    horarios[0].setCustomValidity(noturno || escolhidos.length ? "" : "Selecione pelo menos um horário.");
     const avisoDomingo = "O espaço fica fechado aos domingos. Escolha outra data.";
-
-    turnoNoturno.disabled = sabado;
-    if (sabado && modalidade.value === "noite") {
-      modalidade.value = "";
-    }
-
-    const avulsa = modalidade.value === "hora";
-    campoHora.hidden = !avulsa;
-    hora.disabled = !avulsa;
-    hora.required = avulsa;
-    if (sabado) {
-      hora.max = "17:00";
-    } else {
-      hora.removeAttribute("max");
-    }
-
-    data.setCustomValidity(domingo ? avisoDomingo : "");
-    hora.setCustomValidity(
-      sabado && avulsa && hora.validity.rangeOverflow ? avisoSabado : ""
-    );
-    const aviso = domingo ? avisoDomingo : sabado ? avisoSabado : "Sábados até as 18h. Fechado aos domingos.";
+    data.setCustomValidity(dia === 0 ? avisoDomingo : "");
+    const aviso = dia === 0 ? avisoDomingo : dia === 6 ? "O sábado tem horários até as 18h." : "O noturno é reservado em bloco, das 18h às 22h.";
     if (restricao.textContent !== aviso) {
       restricao.textContent = aviso;
     }
+
+    const resumo = total ? "Valor da solicitação: R$ " + total : "";
+    if (valor.textContent !== resumo) {
+      valor.textContent = resumo;
+    }
+    return { total, periodo: noturno ? "18h às 22h (bloco noturno)" : escolhidos.map((item) => item.value).join(", ") };
   }
 
-  [data, modalidade, hora].forEach((campo) => {
-    campo.addEventListener("input", atualizarHorario);
-    campo.addEventListener("change", atualizarHorario);
-  });
+  form.addEventListener("change", atualizarHorario);
   atualizarHorario();
   form.hidden = false;
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    atualizarHorario();
+    const { total, periodo } = atualizarHorario();
     if (!form.reportValidity()) return;
 
     const [ano, mes, dia] = data.value.split("-");
-    const plano = modalidade.selectedOptions[0].textContent;
     const mensagem = [
       "Olá! Gostaria de consultar a disponibilidade para locação de uma sala.",
       "Nome: " + nome.value.trim(),
@@ -65,8 +69,8 @@ document.addEventListener("DOMContentLoaded", () => {
       atividade.value.trim() ? "Uso pretendido: " + atividade.value.trim() : "",
       "Sala: " + sala.value,
       "Data: " + [dia, mes, ano].join("/"),
-      "Modalidade: " + plano,
-      hora.disabled ? "" : "Horário de início: " + hora.value
+      "Horários: " + periodo,
+      "Valor da solicitação: R$ " + total
     ].filter(Boolean).join("\n");
 
     const url = new URL("https://wa.me/5562991787997");

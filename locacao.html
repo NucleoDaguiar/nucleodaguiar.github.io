@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Locação de consultórios em Goiânia | Núcleo D’Aguiar</title>
-  <meta name="description" content="Consultórios por hora ou período para psicólogos e profissionais com atividades compatíveis no Setor Bueno.">
+  <meta name="description" content="Consultórios por hora para psicólogos e profissionais com atividades compatíveis no Setor Bueno.">
   <link rel="canonical" href="https://nucleodaguiar.com.br/locacao.html">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Locação de consultórios em Goiânia | Núcleo D’Aguiar">
-  <meta property="og:description" content="Consultórios por hora ou período para psicólogos e profissionais com atividades compatíveis no Setor Bueno.">
+  <meta property="og:description" content="Consultórios por hora para psicólogos e profissionais com atividades compatíveis no Setor Bueno.">
   <meta property="og:url" content="https://nucleodaguiar.com.br/locacao.html">
   <meta property="og:image" content="https://nucleodaguiar.com.br/assets/img/consultorio/sala-adulto.webp">
   <meta property="og:image:alt" content="Sala de atendimento do Núcleo D’Aguiar">
@@ -18,9 +18,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/layout.css">
-  <link rel="stylesheet" href="assets/css/editorial.css?v=2027-instagram">
+  <link rel="stylesheet" href="assets/css/editorial.css?v=horarios-livres">
   <script src="assets/js/script.js?v=2027" defer></script>
-  <script src="assets/js/locacao.js?v=2027" defer></script>
+  <script src="assets/js/locacao.js?v=horarios-livres" defer></script>
 </head>
 <body class="site-editorial">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -55,18 +55,15 @@
           <div class="info-card rate-card">
             <h3>Hora avulsa</h3>
             <p><strong>R$ 40</strong> por hora</p>
-            <p>Escolha a data e a hora de início.</p>
+            <p>Para um, dois ou três horários no mesmo dia.</p>
           </div>
           <div class="info-card rate-card">
-            <h3>Período de 4 horas</h3>
-            <p><strong>R$ 140</strong> por período</p>
-            <dl class="opening-hours">
-              <div><dt>Manhã</dt><dd>8h às 12h</dd></div>
-              <div><dt>Tarde</dt><dd>13h às 17h</dd></div>
-              <div><dt>Noite</dt><dd>18h às 22h</dd></div>
-            </dl>
+            <h3>Quatro horários ou mais</h3>
+            <p><strong>R$ 140</strong> no total</p>
+            <p>Escolha horários no mesmo dia entre 8h e 18h. Podem ser separados.</p>
           </div>
         </div>
+        <p class="short-note"><strong>Noturno:</strong> R$ 140 pelo bloco completo das 18h às 22h, de segunda a sexta.</p>
         <p class="short-note">Sábados até as 18h. Fechado aos domingos.</p>
       </section>
       <section class="rental-panel rental-payment" aria-labelledby="pagamento">
@@ -124,20 +121,18 @@
               <input id="data" name="data" type="date" aria-describedby="restricao-locacao" required>
             </div>
             <div>
-              <label for="modalidade">Modalidade</label>
-              <select id="modalidade" name="modalidade" aria-describedby="restricao-locacao" required>
-                <option value="">Selecione</option>
-                <option value="hora">Hora avulsa · R$ 40</option>
-                <option value="manha">Manhã · 8h às 12h · R$ 140</option>
-                <option value="tarde">Tarde · 13h às 17h · R$ 140</option>
-                <option value="noite">Noite · 18h às 22h · R$ 140</option>
+              <label for="modalidade">Horários desejados</label>
+              <select id="modalidade" name="modalidade" aria-describedby="restricao-locacao">
+                <option value="dia">Escolher horários entre 8h e 18h</option>
+                <option value="noite">Noturno completo · 18h às 22h</option>
               </select>
             </div>
-            <div id="campo-hora" hidden>
-              <label for="hora">Horário de início</label>
-              <input id="hora" name="hora" type="time" aria-describedby="restricao-locacao" disabled>
-            </div>
+            <fieldset class="locacao-form-linha rental-slot-fieldset" id="horarios-dia">
+              <legend>Selecione um ou mais horários de uma hora</legend>
+              <div class="rental-slot-options"></div>
+            </fieldset>
           </div>
+          <p id="locacao-valor" role="status"></p>
           <p id="restricao-locacao" role="status">Sábados até as 18h. Fechado aos domingos.</p>
           <p id="envio-locacao">Os dados entram na mensagem que você revisa e envia no WhatsApp. Evite incluir dados de pacientes.</p>
           <button class="btn btn-primary" type="submit" aria-describedby="envio-locacao">Continuar no WhatsApp</button>
