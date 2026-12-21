@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Locação de consultórios em Goiânia | Núcleo D’Aguiar</title>
-  <meta name="description" content="Consultórios por hora para psicólogos e profissionais com atividades compatíveis no Setor Bueno.">
+  <title>Locação de consultórios para psicologia em Goiânia | Núcleo D’Aguiar</title>
+  <meta name="description" content="Locação de consultórios por hora para profissionais de saúde, com foco em psicologia, no Setor Bueno, em Goiânia.">
   <link rel="canonical" href="https://nucleodaguiar.com.br/locacao.html">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Locação de consultórios em Goiânia | Núcleo D’Aguiar">
-  <meta property="og:description" content="Consultórios por hora para psicólogos e profissionais com atividades compatíveis no Setor Bueno.">
+  <meta property="og:title" content="Locação de consultórios para psicologia em Goiânia | Núcleo D’Aguiar">
+  <meta property="og:description" content="Locação de consultórios por hora para profissionais de saúde, com foco em psicologia, no Setor Bueno, em Goiânia.">
   <meta property="og:url" content="https://nucleodaguiar.com.br/locacao.html">
   <meta property="og:image" content="https://nucleodaguiar.com.br/assets/img/consultorio/sala-adulto.webp">
   <meta property="og:image:alt" content="Sala de atendimento do Núcleo D’Aguiar">
@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/editorial.css?v=horarios-livres">
   <script src="assets/js/script.js?v=2027" defer></script>
-  <script src="assets/js/locacao.js?v=horarios-livres" defer></script>
+  <script src="assets/js/locacao.js?v=valor-por-horario" defer></script>
 </head>
 <body class="site-editorial">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -45,8 +45,8 @@
   </header>
   <main id="conteudo" class="container page-content">
     <section class="page-intro">
-      <h1>Um espaço de cuidado, também para quem cuida.</h1>
-      <p>Consultórios para psicólogos e outros profissionais com atividades compatíveis. Consulte a clínica para encontrar um ambiente adequado à sua prática.</p>
+      <h1>Locação de consultórios para psicologia</h1>
+      <p>Consultórios por hora para profissionais de saúde, com foco em psicólogas e psicólogos que atendem adultos ou crianças.</p>
     </section>
     <div class="rental-overview">
       <section aria-labelledby="valores">
@@ -58,9 +58,9 @@
             <p>Para um, dois ou três horários no mesmo dia.</p>
           </div>
           <div class="info-card rate-card">
-            <h3>Quatro horários ou mais</h3>
-            <p><strong>R$ 140</strong> no total</p>
-            <p>Escolha horários no mesmo dia entre 8h e 18h. Podem ser separados.</p>
+            <h3>A partir de quatro horários</h3>
+            <p><strong>R$ 140</strong> por quatro horários</p>
+            <p>Do quinto horário em diante, acrescente R$ 35 por hora. Os horários podem ser separados, no mesmo dia, entre 8h e 18h.</p>
           </div>
         </div>
         <p class="short-note"><strong>Noturno:</strong> R$ 140 pelo bloco completo das 18h às 22h, de segunda a sexta.</p>
@@ -89,20 +89,20 @@
     <section class="request-grid" id="solicitar" aria-labelledby="titulo-solicitar">
       <div>
         <h2 id="titulo-solicitar">Consulte a disponibilidade</h2>
-        <p>Informe a sala, o dia e o horário desejados. A disponibilidade é confirmada pela clínica.</p><p>Consulte as regras de utilização e as condições de cancelamento antes de confirmar a reserva.</p>
-        <a class="text-link" href="https://wa.me/5562991787997?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20a%20reserva%20de%20uma%20sala%20no%20N%C3%BAcleo%20D%E2%80%99Aguiar.%20Podemos%20verificar%20a%20disponibilidade%3F">Solicitar reserva pelo WhatsApp</a>
+        <p>Informe seu nome completo, CRP, sala, data e horários desejados. A clínica confirma a disponibilidade.</p><p>Consulte as regras de utilização e as condições de cancelamento antes de confirmar a reserva.</p>
+        <a class="text-link" href="https://wa.me/5562991787997?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20a%20reserva%20de%20uma%20sala%20no%20N%C3%BAcleo%20D%E2%80%99Aguiar.%20Podemos%20verificar%20a%20disponibilidade%3F%0A%0ANome%20completo%3A%20%0ACRP%3A%20%0ASala%3A%20%0AData%20e%20hor%C3%A1rios%3A%20">Solicitar reserva pelo WhatsApp</a>
         <p class="rental-address">Av. T-1, 1536, Galeria Donato Ferreira, sala 106<br>Setor Bueno, Goiânia – GO</p>
         <a class="text-link" href="local.html">Como chegar</a>
       </div>
       <form id="form-locacao" hidden>
           <div class="locacao-form-campos">
             <div>
-              <label for="nome">Nome</label>
+              <label for="nome">Nome completo</label>
               <input id="nome" name="nome" required maxlength="100" autocomplete="name" pattern=".*\S.*">
             </div>
             <div>
-              <label for="profissao">Profissão</label>
-              <input id="profissao" name="profissao" required maxlength="80" autocomplete="organization-title" pattern=".*\S.*">
+              <label for="crp">Número do CRP</label>
+              <input id="crp" name="crp" required maxlength="24" placeholder="Ex.: 09/12345" pattern=".*[0-9].*">
             </div>
             <div class="locacao-form-linha">
               <label for="atividade">Uso pretendido (opcional)</label>

@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector("#form-locacao");
-  const { nome, profissao, atividade, sala, data, modalidade } = form.elements;
+  const { nome, crp, atividade, sala, data, modalidade } = form.elements;
   const campoHorarios = document.querySelector("#horarios-dia");
   const opcoes = campoHorarios.querySelector(".rental-slot-options");
   const restricao = document.querySelector("#restricao-locacao");
@@ -36,7 +36,9 @@ document.addEventListener("DOMContentLoaded", () => {
     campoHorarios.hidden = noturno;
     campoHorarios.disabled = noturno;
     const escolhidos = horarios.filter((horario) => horario.checked);
-    const total = noturno || escolhidos.length >= 4 ? 140 : escolhidos.length * 40;
+    const quantidade = escolhidos.length;
+    const totalDiurno = quantidade >= 4 ? quantidade * 35 : quantidade * 40;
+    const total = noturno ? 140 : totalDiurno;
     horarios[0].setCustomValidity(noturno || escolhidos.length ? "" : "Selecione pelo menos um horário.");
     const avisoDomingo = "O espaço fica fechado aos domingos. Escolha outra data.";
     data.setCustomValidity(dia === 0 ? avisoDomingo : "");
@@ -64,8 +66,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const [ano, mes, dia] = data.value.split("-");
     const mensagem = [
       "Olá! Gostaria de consultar a disponibilidade para locação de uma sala.",
-      "Nome: " + nome.value.trim(),
-      "Profissão: " + profissao.value.trim(),
+      "Nome completo: " + nome.value.trim(),
+      "CRP: " + crp.value.trim(),
       atividade.value.trim() ? "Uso pretendido: " + atividade.value.trim() : "",
       "Sala: " + sala.value,
       "Data: " + [dia, mes, ano].join("/"),
